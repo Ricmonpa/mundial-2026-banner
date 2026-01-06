@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Smart Logistics Agent - Mundial 2026</title>
+    
+    <!-- ClickTag estándar de Google -->
+    <script>
+        var clickTag = "https://www.example.com";
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #banner-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Video Background */
+        #bgVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            transition: filter 0.8s ease-in-out;
+        }
+
+        #bgVideo.blur {
+            filter: blur(15px) brightness(0.4);
+        }
+
+        /* Overlay oscuro semitransparente */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Estado 1: Formulario Smart Logistics */
+        .state-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Logo FIFA */
+        .fifa-logo {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            max-width: 120px;
+            height: auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .fifa-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .fifa-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .title-main {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* VS Battle Cards Container */
+        .vs-battle-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 25px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            user-select: none;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .team-card.selected {
+            border-color: #FFD700;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .team-flag {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            margin: 0;
+        }
+
+        .vs-divider-battle {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Estado Stats: Estadísticas de Predicción */
+        .state-stats {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .state-stats.hidden {
+            display: none;
+        }
+
+        /* Stats Screen Styles */
+        .stats-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .stats-percentage {
+            font-size: 42px;
+            font-weight: 900;
+            color: #fff;
+            margin: 10px 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .stats-percentage span {
+            display: inline-block;
+        }
+
+        .stats-team {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFD700;
+            margin: 5px 0 30px 0;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .stat-chart {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            display: block;
+            filter: drop-shadow(0 4px 15px rgba(0,51,160,0.4));
+        }
+
+        .stat-ring {
+            transition: stroke-dasharray 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stats-subtext {
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .stats-subtext strong {
+            color: #fff;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        /* Estado 2: Procesando IA */
+        .state-2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .state-2.active {
+            display: flex;
+        }
+
+        .ai-processing {
+            text-align: center;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+        }
+
+        .ai-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #00ff88;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 30px;
+        }
+
+        .matrix-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .matrix-bar {
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            border-radius: 4px;
+            animation: matrixFlow 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .matrix-bar:nth-child(1) { animation-delay: 0s; }
+        .matrix-bar:nth-child(2) { animation-delay: 0.2s; }
+        .matrix-bar:nth-child(3) { animation-delay: 0.4s; }
+        .matrix-bar:nth-child(4) { animation-delay: 0.6s; }
+        .matrix-bar:nth-child(5) { animation-delay: 0.8s; }
+        .matrix-bar:nth-child(6) { animation-delay: 1s; }
+        .matrix-bar:nth-child(7) { animation-delay: 1.2s; }
+
+        @keyframes matrixFlow {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scaleY(0.5);
+            }
+            50% { 
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: #00ff88;
+            margin-top: 20px;
+            opacity: 0.8;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Estado 3: Comparativa Split Screen */
+        .state-3 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            display: none;
+            flex-direction: column;
+        }
+
+        .state-3.active {
+            display: flex;
+        }
+
+        .comparison-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .comparison-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .comparison-side.host-city {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #999;
+        }
+
+        .comparison-side.cancun {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffaa44 100%);
+            color: #fff;
+        }
+
+        .city-name {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .price-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .features {
+            list-style: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .features li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .vs-divider {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #000;
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-final {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+            z-index: 11;
+            transition: all 0.3s ease;
+        }
+
+        .cta-final:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        /* ===================================
+           AUDIO CONTROL BUTTON
+           =================================== */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .audio-control:hover {
+            background: rgba(0, 0, 0, 0.8);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .audio-control:active {
+            transform: scale(0.95);
+        }
+
+        .audio-icon {
+            width: 24px;
+            height: 24px;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .audio-icon.hidden {
+            display: none;
+        }
+
+        /* Responsive Mobile Portrait (320x480) */
+        @media (max-width: 480px) {
+            .audio-control {
+                top: 15px;
+                right: 15px;
+                width: 44px;
+                height: 44px;
+            }
+
+            .audio-icon {
+                width: 20px;
+                height: 20px;
+            }
+            .fifa-logo {
+                max-width: 80px;
+                top: 10px;
+                left: 10px;
+                padding: 8px;
+            }
+
+            .glass-panel {
+                padding: 20px;
+                max-width: 280px;
+            }
+
+            .title-main {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .question {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .vs-battle-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+            .vs-divider-battle {
+                font-size: 20px;
+                padding: 5px 0;
+            }
+
+            .team-card {
+                padding: 20px 15px;
+            }
+
+            .team-flag {
+                font-size: 36px;
+            }
+
+            .team-name {
+                font-size: 16px;
+            }
+
+            .ai-title {
+                font-size: 18px;
+            }
+
+            .matrix-grid {
+                max-width: 250px;
+                gap: 10px;
+            }
+
+            .city-name {
+                font-size: 24px;
+            }
+
+            .price {
+                font-size: 36px;
+            }
+
+            .cta-final {
+                padding: 12px 30px;
+                font-size: 16px;
+                bottom: 15px;
+            }
+
+            .comparison-side {
+                padding: 15px;
+            }
+
+            /* Stats Screen Responsive */
+            .stats-percentage {
+                font-size: 36px;
+            }
+            
+            .stats-team {
+                font-size: 24px;
+            }
+            
+            .stat-chart {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .stats-subtext {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="banner-container">
+        <!-- Video Background -->
+        <video id="bgVideo" autoplay muted loop playsinline poster="backup.jpg">
+            <source src="corto penalty.mp4" type="video/mp4">
+            <!-- Fallback si el navegador no soporta video -->
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Overlay oscuro -->
+        <div class="video-overlay"></div>
+
+        <!-- Estado 1: Formulario Smart Logistics -->
+        <div class="state-1" id="state1">
+            <!-- Logo FIFA -->
+            <div class="fifa-logo">
+                <img src="logo fifa.png" alt="FIFA Logo">
+            </div>
+            <div class="glass-panel">
+                <h1 class="title-main">World Cup 2026</h1>
+                <p class="question">¿QUIÉN GANA?</p>
+                <div class="vs-battle-container">
+                    <div class="team-card" id="teamInglaterra" onclick="selectTeam('Inglaterra')">
+                        <span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+                        <p class="team-name">Inglaterra</p>
+                    </div>
+                    <div class="vs-divider-battle">VS</div>
+                    <div class="team-card" id="teamCroacia" onclick="selectTeam('Croacia')">
+                        <span class="team-flag">🇭🇷</span>
+                        <p class="team-name">Croacia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado Stats: Estadísticas de Predicción -->
+        <div class="state-stats hidden" id="statsScreen">
+            <div class="glass-panel">
+                <p class="stats-label">¿SABÍAS QUE...?</p>
+                <h1 class="stats-percentage">
+                    <span id="percentageCounter">0</span>% de los fans
+                </h1>
+                <h2 class="stats-team" id="statsTeamName">predicen ¡INGLATERRA!</h2>
+                
+                <!-- Gráfica circular SVG -->
+                <svg class="stat-chart" viewBox="0 0 200 200">
+                    <circle class="stat-ring-bg" cx="100" cy="100" r="80" 
+                            fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="20"/>
+                    <circle class="stat-ring" cx="100" cy="100" r="80"
+                            fill="none" stroke="#0033A0" stroke-width="20"
+                            stroke-dasharray="0 502" 
+                            stroke-linecap="round"
+                            transform="rotate(-90 100 100)"/>
+                    
+                    <!-- Texto dentro del círculo -->
+                    <text x="100" y="95" text-anchor="middle" fill="#fff" font-size="32" font-weight="700">
+                        <tspan id="innerPercentage">85</tspan>%
+                    </text>
+                    <text x="100" y="120" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="14">
+                        DE LOS FANS
+                    </text>
+                </svg>
+                
+                <p class="stats-subtext">
+                    ¿Dónde celebrarás si ganan?<br>
+                    <strong>Descubre las mejores opciones</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Estado 2: Procesando IA -->
+        <div class="state-2" id="state2">
+            <div class="ai-processing">
+                <h2 class="ai-title">Procesando IA...</h2>
+                <div class="matrix-grid">
+                    <div class="matrix-column">
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                    </div>
+                    <div class="matrix-column">
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                    </div>
+                    <div class="matrix-column">
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                        <div class="matrix-bar"></div>
+                    </div>
+                </div>
+                <p class="loading-text">Analizando opciones de viaje...</p>
+            </div>
+        </div>
+
+        <!-- Estado 3: Comparativa Split Screen -->
+        <div class="state-3" id="state3">
+            <div class="comparison-container">
+                <div class="comparison-side host-city">
+                    <h2 class="city-name">Host City</h2>
+                    <div class="price">$4,500</div>
+                    <div class="price-label">USD</div>
+                    <ul class="features">
+                        <li>✗ Hotel caro</li>
+                        <li>✗ Sobrecarga</li>
+                        <li>✗ Escasez</li>
+                    </ul>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="comparison-side cancun">
+                    <h2 class="city-name">Cancún</h2>
+                    <div class="price">$1,200</div>
+                    <div class="price-label">USD</div>
+                    <ul class="features">
+                        <li>✓ Mejor precio</li>
+                        <li>✓ Disponibilidad</li>
+                        <li>✓ Experiencia única</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="cta-final" id="ctaFinal">Ver Ofertas</button>
+        </div>
+    </div>
+
+    <!-- Botón de control de audio (siempre visible, esquina superior derecha) -->
+    <button id="audioToggle" class="audio-control" onclick="toggleVideoAudio()" aria-label="Control de audio">
+        <!-- Icono de audio ACTIVO (speaker con ondas) -->
+        <svg id="soundOnIcon" class="audio-icon" viewBox="0 0 24 24" fill="white">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <!-- Icono de audio MUTED (speaker tachado) -->
+        <svg id="soundOffIcon" class="audio-icon hidden" viewBox="0 0 24 24" fill="white">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+    </button>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // ===================================
+        // CONTROL DE AUDIO DEL VIDEO
+        // ===================================
+        let videoMuted = true; // El video inicia muted por defecto (buenas prácticas web)
+
+        // Función auxiliar para mostrar/ocultar botón de audio según relevancia del video
+        function setAudioButtonVisibility(visible, opacity = 1, scale = 1) {
+            const audioBtn = document.getElementById('audioToggle');
+            if (!audioBtn) return;
+            
+            if (visible) {
+                gsap.to(audioBtn, {
+                    duration: 0.3,
+                    opacity: opacity,
+                    scale: scale,
+                    ease: "power2.out"
+                });
+                audioBtn.style.pointerEvents = 'auto';
+            } else {
+                gsap.to(audioBtn, {
+                    duration: 0.4,
+                    opacity: 0,
+                    scale: 0.5,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        audioBtn.style.pointerEvents = 'none';
+                    }
+                });
+            }
+        }
+
+        function toggleVideoAudio() {
+            const video = document.querySelector('video');
+            const soundOnIcon = document.getElementById('soundOnIcon');
+            const soundOffIcon = document.getElementById('soundOffIcon');
+            const audioBtn = document.getElementById('audioToggle');
+
+            if (!video) {
+                console.error('Video element not found');
+                return;
+            }
+
+            // Toggle del estado de mute
+            videoMuted = !videoMuted;
+            video.muted = videoMuted;
+
+            // Configurar volumen según el estado
+            if (!videoMuted) {
+                video.volume = 1.0; // Volumen completo cuando se activa
+            }
+
+            // Actualizar iconos
+            if (videoMuted) {
+                // Mostrar icono de audio MUTED (tachado)
+                soundOnIcon.classList.add('hidden');
+                soundOffIcon.classList.remove('hidden');
+            } else {
+                // Mostrar icono de audio ACTIVO (con ondas)
+                soundOnIcon.classList.remove('hidden');
+                soundOffIcon.classList.add('hidden');
+            }
+
+            // Animación de feedback con GSAP
+            gsap.fromTo(audioBtn, 
+                { scale: 1 },
+                { scale: 1.2, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' }
+            );
+
+            // Log para debugging
+            console.log('Audio toggled:', videoMuted ? 'MUTED' : 'UNMUTED', 'Volume:', video.volume);
+        }
+
+        // Inicializar estado del botón al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const video = document.querySelector('video');
+            const audioBtn = document.getElementById('audioToggle');
+            
+            if (video) {
+                // Asegurar que el video inicia muted (requerido por navegadores modernos)
+                video.muted = true;
+                video.volume = 1.0; // Volumen completo para cuando se active
+                videoMuted = true;
+
+                // Mostrar icono correcto al inicio (muted)
+                const soundOnIcon = document.getElementById('soundOnIcon');
+                const soundOffIcon = document.getElementById('soundOffIcon');
+                if (soundOnIcon) soundOnIcon.classList.add('hidden');
+                if (soundOffIcon) soundOffIcon.classList.remove('hidden');
+
+                // Asegurar que el botón esté visible y funcional al inicio
+                if (audioBtn) {
+                    audioBtn.style.opacity = '1';
+                    audioBtn.style.transform = 'scale(1)';
+                    audioBtn.style.pointerEvents = 'auto';
+                }
+
+                console.log('Audio control initialized: Video is MUTED by default, Volume:', video.volume);
+            } else {
+                console.error('Video element not found on page load');
+            }
+        });
+
+        // Configuración de estados
+        const state1 = document.getElementById('state1');
+        const state2 = document.getElementById('state2');
+        const state3 = document.getElementById('state3');
+        const bgVideo = document.getElementById('bgVideo');
+        const ctaFinal = document.getElementById('ctaFinal');
+        
+        // Variable global para el equipo seleccionado
+        let selectedTeam = null;
+
+        // Registrar timeline principal
+        const mainTimeline = gsap.timeline({ paused: true });
+
+        // Función para ir al Estado 2 (Procesando)
+        function goToState2() {
+            // Aplicar blur al video
+            bgVideo.classList.add('blur');
+            
+            // Reducir volumen del video gradualmente (video menos prominente)
+            const video = document.querySelector('video');
+            if (video && !video.muted) {
+                // Si el audio estaba activo, reducir volumen pero mantenerlo
+                gsap.to(video, {
+                    duration: 0.8,
+                    volume: 0.3, // Reducir a 30%
+                    ease: "power2.out"
+                });
+            }
+            
+            // Ocultar botón de audio gradualmente (video ya no es prominente)
+            const audioBtn = document.getElementById('audioToggle');
+            gsap.to(audioBtn, {
+                duration: 0.5,
+                opacity: 0.3,
+                scale: 0.8,
+                ease: "power2.out"
+            });
+            
+            // Ocultar pantalla de stats
+            const statsScreen = document.getElementById('statsScreen');
+            gsap.to(statsScreen, {
+                duration: 0.6,
+                opacity: 0,
+                y: -30,
+                ease: "power2.in",
+                onComplete: () => {
+                    statsScreen.style.display = 'none';
+                    statsScreen.classList.add('hidden');
+                }
+            });
+
+            // Mostrar estado 2 con animación
+            state2.style.display = 'flex';
+            state2.classList.add('active');
+            
+            gsap.fromTo(state2, {
+                opacity: 0,
+                scale: 0.8
+            }, {
+                duration: 0.6,
+                opacity: 1,
+                scale: 1,
+                ease: "back.out(1.7)"
+            });
+
+            // Animar elementos matrix
+            gsap.fromTo('.matrix-bar', {
+                scaleY: 0
+            }, {
+                duration: 0.5,
+                scaleY: 1,
+                stagger: 0.1,
+                ease: "power2.out",
+                repeat: -1,
+                yoyo: true
+            });
+
+            // Después de 3 segundos, ir al Estado 3
+            setTimeout(() => {
+                goToState3();
+            }, 3000);
+        }
+
+        // Función para ir al Estado 3 (Comparativa)
+        function goToState3() {
+            // Silenciar completamente el video (ya no es relevante)
+            const video = document.querySelector('video');
+            if (video) {
+                // Fade out del audio antes de mutear
+                gsap.to(video, {
+                    duration: 0.6,
+                    volume: 0,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        video.muted = true; // Mutear completamente
+                        videoMuted = true; // Actualizar variable global
+                        console.log('Video muted automatically in State 3 (video not prominent)');
+                    }
+                });
+            }
+            
+            // Ocultar completamente el botón de audio (video ya no es relevante)
+            const audioBtn = document.getElementById('audioToggle');
+            gsap.to(audioBtn, {
+                duration: 0.4,
+                opacity: 0,
+                scale: 0.5,
+                ease: "power2.in",
+                onComplete: () => {
+                    audioBtn.style.pointerEvents = 'none'; // Desactivar interacción
+                }
+            });
+            
+            // Animar salida del estado 2
+            gsap.to(state2, {
+                duration: 0.6,
+                opacity: 0,
+                scale: 1.2,
+                ease: "power2.in",
+                onComplete: () => {
+                    state2.style.display = 'none';
+                    state2.classList.remove('active');
+                }
+            });
+
+            // Mantener video con blur intenso pero visible (sigue reproduciéndose)
+            gsap.to(bgVideo, {
+                duration: 0.8,
+                opacity: 0.2,
+                ease: "power2.in"
+            });
+
+            // Mostrar estado 3 con animación split
+            state3.style.display = 'flex';
+            state3.classList.add('active');
+
+            // Animar entrada desde los lados
+            gsap.fromTo('.comparison-side.host-city', {
+                x: '-100%',
+                opacity: 0
+            }, {
+                duration: 0.8,
+                x: '0%',
+                opacity: 1,
+                ease: "power3.out"
+            });
+
+            gsap.fromTo('.comparison-side.cancun', {
+                x: '100%',
+                opacity: 0
+            }, {
+                duration: 0.8,
+                x: '0%',
+                opacity: 1,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // Animar VS divider
+            gsap.fromTo('.vs-divider', {
+                scale: 0,
+                rotation: -180,
+                opacity: 0
+            }, {
+                duration: 0.6,
+                scale: 1,
+                rotation: 0,
+                opacity: 1,
+                ease: "back.out(1.7)",
+                delay: 0.4
+            });
+
+            // Animar CTA final
+            gsap.fromTo('.cta-final', {
+                y: 50,
+                opacity: 0
+            }, {
+                duration: 0.6,
+                y: 0,
+                opacity: 1,
+                ease: "back.out(1.7)",
+                delay: 0.6
+            });
+
+            // Animar precios
+            gsap.fromTo('.price', {
+                scale: 0,
+                opacity: 0
+            }, {
+                duration: 0.5,
+                scale: 1,
+                opacity: 1,
+                ease: "elastic.out(1, 0.5)",
+                stagger: 0.2,
+                delay: 0.8
+            });
+        }
+
+        // Función para seleccionar equipo (VS Battle)
+        function selectTeam(teamName) {
+            // Remover selección anterior
+            document.querySelectorAll('.team-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Marcar nueva selección
+            const selectedCard = teamName === 'Inglaterra' 
+                ? document.getElementById('teamInglaterra') 
+                : document.getElementById('teamCroacia');
+            selectedCard.classList.add('selected');
+            
+            // Guardar equipo seleccionado
+            selectedTeam = teamName;
+            
+            // Animación de selección con GSAP
+            gsap.fromTo(selectedCard, 
+                { scale: 1 },
+                { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.inOut' }
+            );
+            
+            // Vibración háptica en mobile
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            // Mostrar pantalla de stats después de 600ms
+            setTimeout(() => {
+                showLiveStats(teamName);
+            }, 600);
+        }
+
+        // Función para mostrar estadísticas de predicción
+        function showLiveStats(selectedTeam) {
+            // Restaurar volumen completo del video si no está muted
+            const video = document.querySelector('video');
+            if (video && !videoMuted) {
+                gsap.to(video, {
+                    duration: 0.5,
+                    volume: 1.0,
+                    ease: "power2.out"
+                });
+            }
+            
+            // Asegurar que el botón de audio esté visible y funcional (video es prominente)
+            const audioBtn = document.getElementById('audioToggle');
+            gsap.to(audioBtn, {
+                duration: 0.3,
+                opacity: 1,
+                scale: 1,
+                ease: "power2.out"
+            });
+            audioBtn.style.pointerEvents = 'auto'; // Reactivar interacción
+            
+            // 1. Ocultar pantalla de selección con fade out
+            gsap.to(state1, {
+                opacity: 0,
+                duration: 0.4,
+                onComplete: () => {
+                    state1.style.display = 'none';
+                }
+            });
+            
+            // 2. Mostrar pantalla de stats con fade in
+            const statsScreen = document.getElementById('statsScreen');
+            statsScreen.classList.remove('hidden');
+            statsScreen.style.display = 'flex';
+            
+            // Actualizar nombre del equipo
+            document.getElementById('statsTeamName').textContent = `predicen ¡${selectedTeam.toUpperCase()}!`;
+            
+            gsap.fromTo(statsScreen, 
+                { opacity: 0 },
+                { opacity: 1, duration: 0.5 }
+            );
+            
+            // 3. Animar contador de porcentaje (0 → 85)
+            let count = 0;
+            const targetPercentage = 85;
+            const duration = 1500; // 1.5 segundos
+            const increment = targetPercentage / (duration / 16); // 60fps
+            
+            const counterInterval = setInterval(() => {
+                count += increment;
+                if (count >= targetPercentage) {
+                    count = targetPercentage;
+                    clearInterval(counterInterval);
+                }
+                const roundedCount = Math.round(count);
+                document.getElementById('percentageCounter').textContent = roundedCount;
+                document.getElementById('innerPercentage').textContent = roundedCount;
+            }, 16);
+            
+            // 4. Animar gráfica circular (stroke-dasharray)
+            // Circunferencia = 2πr = 2 * 3.14159 * 80 ≈ 502
+            const circumference = 502;
+            const progress = (targetPercentage / 100) * circumference;
+            
+            gsap.to('.stat-ring', {
+                attr: { 'stroke-dasharray': `${progress} ${circumference}` },
+                duration: 1.5,
+                ease: 'power2.out'
+            });
+            
+            // 5. Animación bounce del nombre del equipo
+            gsap.fromTo('.stats-team',
+                { scale: 0.8, opacity: 0 },
+                { scale: 1, opacity: 1, duration: 0.6, delay: 0.3, ease: 'back.out(1.7)' }
+            );
+            
+            // 6. Cambiar color del anillo según equipo
+            const teamColors = {
+                'Inglaterra': '#0033A0',
+                'Croacia': '#171796'
+            };
+            document.querySelector('.stat-ring').setAttribute('stroke', teamColors[selectedTeam] || '#0033A0');
+            
+            // 7. Auto-transición a Matrix después de 2.5 segundos
+            setTimeout(() => {
+                goToState2();
+            }, 2500);
+        }
+
+        ctaFinal.addEventListener('click', function(e) {
+            e.preventDefault();
+            // ClickTag estándar de Google
+            if (window.clickTag) {
+                window.open(window.clickTag, '_blank');
+            } else {
+                window.open('https://www.example.com', '_blank');
+            }
+        });
+
+        // Manejar fallback si el video no carga
+        bgVideo.addEventListener('error', function() {
+            console.warn('Video no pudo cargar, usando poster de respaldo');
+            this.style.display = 'none';
+            document.querySelector('.video-overlay').style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%)';
+        });
+
+        // Forzar play en iOS (si es necesario)
+        bgVideo.addEventListener('loadedmetadata', function() {
+            this.play().catch(function(error) {
+                console.warn('Error al reproducir video:', error);
+            });
+        });
+
+        // Asegurar que el video se reproduzca cuando sea posible
+        document.addEventListener('DOMContentLoaded', function() {
+            if (bgVideo.readyState >= 2) {
+                bgVideo.play().catch(function(error) {
+                    console.warn('Error al reproducir video:', error);
+                });
+            }
+        });
+
+        // Asegurar que el video NUNCA se pause - siempre reproduciéndose en loop
+        bgVideo.addEventListener('pause', function() {
+            this.play().catch(function(error) {
+                console.warn('Error al reanudar video:', error);
+            });
+        });
+
+        bgVideo.addEventListener('ended', function() {
+            // Forzar loop si el video termina (por si acaso)
+            this.currentTime = 0;
+            this.play().catch(function(error) {
+                console.warn('Error al reiniciar video:', error);
+            });
+        });
+
+        // Verificación periódica para asegurar que el video siempre esté reproduciéndose
+        setInterval(function() {
+            if (bgVideo.paused) {
+                bgVideo.play().catch(function(error) {
+                    console.warn('Video pausado, intentando reanudar:', error);
+                });
+            }
+            // Asegurar loop activo
+            if (bgVideo.loop === false) {
+                bgVideo.loop = true;
+            }
+        }, 1000);
+
+        // Animación inicial del logo FIFA
+        gsap.fromTo('.fifa-logo', {
+            opacity: 0,
+            x: -50,
+            scale: 0.8
+        }, {
+            duration: 0.8,
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            ease: "back.out(1.7)",
+            delay: 0.1
+        });
+
+        // Animación inicial suave del formulario
+        gsap.fromTo('.glass-panel', {
+            opacity: 0,
+            y: 30,
+            scale: 0.9
+        }, {
+            duration: 1,
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            ease: "power3.out",
+            delay: 0.3
+        });
+
+        gsap.fromTo('.title-main', {
+            opacity: 0,
+            scale: 0.8
+        }, {
+            duration: 0.8,
+            opacity: 1,
+            scale: 1,
+            ease: "back.out(1.7)",
+            delay: 0.5
+        });
+
+        // Animación inicial de las cards VS Battle
+        gsap.fromTo('.team-card', {
+            opacity: 0,
+            scale: 0.8,
+            y: 30
+        }, {
+            duration: 0.6,
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            ease: "back.out(1.7)",
+            stagger: 0.15,
+            delay: 0.8
+        });
+
+        gsap.fromTo('.vs-divider-battle', {
+            opacity: 0,
+            scale: 0,
+            rotation: -180
+        }, {
+            duration: 0.5,
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            ease: "back.out(1.7)",
+            delay: 1.0
+        });
+    </script>
+</body>
+</html>
+
